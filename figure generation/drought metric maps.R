@@ -1,3 +1,8 @@
+## drought metric maps
+## Maps of individual drought metrics.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(terra)
 library(tidyverse)
 library(viridis)
@@ -87,7 +92,6 @@ for(f in 1:9){
               legend.text = element_text(size=8))
       print(map)
     }
-    
     
     
   }

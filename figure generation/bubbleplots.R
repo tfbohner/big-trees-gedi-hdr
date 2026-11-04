@@ -1,3 +1,8 @@
+## bubbleplots
+## Bubble plots of drought exposure by biome and realm, all forests and tallest forests.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(tidyverse)
 library(ggplot2)
 library(ggstance)
@@ -78,7 +83,6 @@ ggplot(filter(ddf_wide, scenario=="rcp 2.6"),
   theme(axis.title.y = element_blank())  +
   geom_text(aes(name, delta_freq_top10, label=realmname, group=realmname),
             position=position_dodge2(width = 0.9, preserve = "single"), vjust=0.5, hjust=-0.3)
-
 
 
 ggplot(filter(ddf_wide, scenario=="rcp 2.6"), 

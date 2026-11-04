@@ -1,6 +1,7 @@
-### Code for bivariate cloropleth maps for drought metrics
-## full forest extent, historic, mid- and late- century RCP 2.6 and 8.5
-## compare different breaks and colormaps
+## bivariate maps alt scales
+## Bivariate drought maps, full forest extent: alternative breaks and color maps.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
 
 library(tidyverse)
 library(terra)
@@ -279,7 +280,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill=NA, color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -354,7 +354,6 @@ break_vals$bi_y <- break_vals$bi_y[-1]
 
 break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
-
 
 
 map <- ggplot()+
@@ -436,7 +435,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill=NA, color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -512,7 +510,6 @@ break_vals$bi_y <- break_vals$bi_y[-1]
 
 break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
-
 
 
 map <- ggplot()+

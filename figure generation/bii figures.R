@@ -1,3 +1,8 @@
+## bii figures
+## Additional manuscript figures (the 'bii' figure set).
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(tidyverse)
 library(ggplot2)
 library(ggstance)
@@ -31,15 +36,6 @@ realmnames[,1] <- NULL
 ddf_long <- ddf_long %>% 
   filter(!is.na(biome)) 
 
-# ddf_long <- ddf_long %>% 
-#   left_join(biomenames, by = c("biome"="BIOME"))
-
-# test <- ddf_long[1:2000,]
-# 
-# ggplot(test, aes(delta_dr_freq_median, weight=mean_biomass)) +
-#   geom_histogram()+
-#   ylab("Biomass")
-
 
 tot_biomass_risk_long <- ddf_long %>% 
   filter(!is.na(mean_biomass)) %>%
@@ -54,7 +50,6 @@ tot_biomass_risk_long <- tot_biomass_risk_long %>%
                                                "Temperate Broadleaf", "Temperate Conifer", "Mediterranean Forests", "Mangroves")))
 
 ggplot(tot_biomass_risk_long,aes(x=delta_dr_freq_median, fill=tallfor)) +
-  # geom_histogram(bins=20, position='identity', alpha=0.5) 
   geom_density(aes(y=..scaled..), adjust=8, alpha=0.3) 
 
 ddf_long2 <- ddf_long %>% 
@@ -65,7 +60,6 @@ ddf_long2 <- ddf_long %>%
 test <- ddf_long2 %>% 
   group_by(realmname, name, tallfor) %>% 
   tally()
-
 
 
 library('broom')
@@ -340,7 +334,6 @@ tot_biomass_risk <- ddf_long %>%
             n_trees=length(tallfor))
 
 
-
 tot_biomass <- ddf_long %>% 
   filter(!is.na(biome), !is.na(mean_biomass)) %>%
   group_by(biome, realmno) %>% 
@@ -581,7 +574,6 @@ bptot2 <- ggplot(ddf_wide2,
         axis.title.x = element_blank()) +
   theme(plot.margin = margin(t = 5.5, r = 5.5, b = 5.5, l = 40, unit = "pt")) +
   theme(legend.position = 'none')
-
 
 
 bp2 <- ggplot(filter(ddf_wide, scenario=="rcp 2.6"), 
@@ -839,7 +831,6 @@ print(long1)
 dev.off()
 
 
-
 pdf("output/potential figs.pdf", width = 8, height=6)
 print(pr2)
 print(pr3)
@@ -857,7 +848,8 @@ print(bar3)
 
 dev.off()
 
-pdf("/Users/teresabohner/Google Drive/Shared drives/GEDI_HDR/tall trees figures:maps/potential bii figs.pdf", width = 8, height=6)
+dir.create("output", showWarnings = FALSE)
+pdf("output/potential bii figs.pdf", width = 8, height=6)
 print(pr2)
 print(pr3)
 print(bptot)

@@ -62,6 +62,11 @@ This repository contains the R scripts used to process the drought and GEDI data
 
 The source and intermediate data are not stored in this repository because the files exceed GitHub's storage limits. As a result, the repository documents the analytical workflow but does not currently provide all of the data products required to reproduce the analysis directly.
 
+## Where to start
+
+- [`1 drought metrics.R`](1%20drought%20metrics.R): run-length functions that turn monthly SPEI series into drought-event frequency, duration and severity for every grid cell and climate model
+- [`3 summary tables and z scores.R`](3%20summary%20tables%20and%20z%20scores.R): biomass-weighted summaries by biome and realm, and standardized departures from historical drought conditions
+
 ## Analytical workflow
 
 The scripts are organized according to the major stages of the analysis:

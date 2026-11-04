@@ -1,9 +1,12 @@
-## Script to Derive drought metrics from raw Drought files (From Thymios)
+## 1 drought metrics
+## Derive drought-event metrics (events per decade, duration and severity below an SPEI threshold) from the historical and projected CMIP6 SPEI layers.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
 
 library(terra)
 
 ## set your path to wherever files come from and will go
-mainpath <-"/Users/teresabohner/Google Drive/My Drive/Teresa Lab Dir/HDR big trees"
+mainpath <- "."  # run from the project root, which holds data/ and processed data/
 
 path1 <- paste0(mainpath, "/data/drought/raw drought/")
 path2 <- paste0(mainpath, "/data/drought/")
@@ -51,15 +54,6 @@ med_severe <- function(x,y,nlayers){rl <- rle(x<y);
   } else {
     sevs <- 0}
   return(median(sevs))}
-# 
-# 
-# dmid <- d[[1:420]]
-# dlate <- d[[601:1020]]
-# 
-# fr_hist <- app(dhist,fun=dr_freq,y=-1,nlayers=nlyr(dhist))
-# fr_late <- app(dlate,fun=dr_freq,y=-1,nlayers=nlyr(dlate))
-# fr_hist2 <- app(dhist,fun=dr_freq2,y=-1,nlayers=nlyr(dhist))
-# fr_late2 <- app(dlate,fun=dr_freq2,y=-1,nlayers=nlyr(dlate))
 
 thresh <- -2
 

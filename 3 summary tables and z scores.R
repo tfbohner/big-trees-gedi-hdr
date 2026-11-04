@@ -1,3 +1,8 @@
+## 3 summary tables and z scores
+## Summarize drought exposure by biome, realm, forest height and biomass, and compute standardized departures (z-scores) from historical conditions.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(tidyverse)
 library(ggplot2)
 library(ggstance)
@@ -70,10 +75,6 @@ ggplot(hist90, aes(max_severe_median, fill=as.factor(biome))) +
   geom_boxplot()
 
   
-  
-
-
-
 for(i in c("drought26", "drought26_late", "drought85", "drought85_late")) {
   ddf_long <- read_delim(paste0("processed data/",i,"_w_gedi.csv"), ",", col_names = T)
   
@@ -148,7 +149,6 @@ for(i in c("drought26", "drought85")) {
            sev_percent_diff=sev_percent_late-sev_percent_mid,
            freq_diff=delta_dr_freq_median_late-delta_dr_freq_median_mid,
            sev_diff=delta_max_severe_median_late-delta_max_severe_median_mid)
-  
   
   
   ddf_drought_diff <- ddf_long2 %>% 

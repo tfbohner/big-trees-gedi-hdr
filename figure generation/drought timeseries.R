@@ -1,3 +1,8 @@
+## drought timeseries
+## Example SPEI time series from the drought layers.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(terra)
 library(mbsi)
 library(ggplot2)

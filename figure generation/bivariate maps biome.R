@@ -1,5 +1,7 @@
-### Code for bivariate cloropleth maps for drought metrics
-## biome level
+## bivariate maps biome
+## Bivariate drought maps at the biome level.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
 
 library(tidyverse)
 library(terra)
@@ -94,7 +96,6 @@ for(i in c(1:5, 12, 14)){
   
   break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
   break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
-  
   
   
   map <- ggplot()+

@@ -1,3 +1,8 @@
+## biome dens and hist
+## Biomass-weighted histograms and densities of drought frequency and severity by biome, mid- and late-century.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(tidyverse)
 library(ggplot2)
 library(ggstance)
@@ -76,7 +81,6 @@ plotfun <- function(data, drought, scenario){
       axis.title = element_text(size=12)
     ) 
 }
-
 
 
 pdf("output/biome_hist_mid.pdf")
@@ -381,12 +385,6 @@ for(i in c(1:5, 12, 14) ){
     theme(
       plot.margin = margin(0, 0, 0, 30)) 
   
-  # ## arrange things
-  # print(
-  #   plot_grid(plot_grid(title, plot_grid(p1,p2,p3,p4, ncol=2, align='vh'), 
-  #                       nrow=2, rel_heights = c(0.1,1,1)),
-  #             legend, ncol=1, rel_heights = c(1,0.1))
-  # )
   
   print(
     plot_grid(plot_grid(title, plot_grid(p1,p2,p5,p3,p4,p6, ncol=3, align='vh'), 

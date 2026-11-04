@@ -1,3 +1,8 @@
+## 2 gedi fine res
+## Align GEDI canopy height and biomass, drought metrics, biomes and biogeographic realms on a common grid; write analysis tables and rasters.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
+
 library(terra)
 library(tidyverse)
 library(lubridate)
@@ -6,11 +11,10 @@ library(rnaturalearthdata)
 library(cowplot)
 library(viridis)
 library(tidyterra)
-# library(rgdal)
 
 ## Script to match drought metrics with GEDI biomass and height, WWF Biomes, 
 ## outputs: matched csv files for gedi and drought in each biome as well as rasters at different grids for subsequent analysis and plots
-mainpath <-"/Users/teresabohner/Google Drive/My Drive/Teresa Lab Dir/HDR big trees"
+mainpath <- "."  # run from the project root, which holds data/ and processed data/
 
 ## 0. Drought layers----
 ## need these here to coarsen all the other layers to match
@@ -35,8 +39,6 @@ path3 <- paste0(mainpath, "/data/wwf/")
 
 biomes <- vect(
   paste0(path3, "wwf_terr_ecos.shp"))
-# biomes <- readOGR(
-#   paste0(path3, "wwf_terr_ecos.shp"))
 
 biomes$REALM[is.na(biomes$REALM)] <- "NeA"
 
@@ -64,13 +66,9 @@ biomenames$name <- c("Tropical Moist Broadleaf",
 ## Get only forest biomes, remove boreal from list too
 forests <- dplyr::filter(biomenames, grepl("Forest|Mangrove", longname)) %>%
   dplyr::filter( !grepl("Boreal", longname))
-# forests <- dplyr::filter(biomenames, grepl("Forest", longname)) %>%
-#   dplyr::filter( !grepl("Boreal", longname))
 
 fbiomes <- subset(biomes, biomes$BIOME%in%forests$BIOME) 
 
-# fbiomes$realm_biome <- paste0(fbiomes$REALM, fbiomes$BIOME)
-# fbiomes2 <- aggregate(fbiomes, "realm_biome")
 fbiomes2 <- aggregate(fbiomes, "BIOME")
 
 values(fbiomes2) <- forests
@@ -133,18 +131,6 @@ keep <- tmpFiles(current=TRUE)
 forests$BIOME
 
 
-# ## For CI
-# write.csv(realmnames, "GIS layers for CI/realmnames.csv")
-# write.csv(biomenames, "GIS layers for CI/biomenames.csv")
-# 
-# writeRaster(b_rast, "GIS layers for CI/biome_all_1km.tif")
-# writeRaster(r_rast, "GIS layers for CI/bgrealm_all_1km.tif")
-# writeRaster(rh100, "GIS layers for CI/height_all_1km.tif")
-# 
-# b_rast <- rast("GIS layers for CI/biome_all_1km.tif")
-# r_rast <- rast("GIS layers for CI/bgrealm_all_1km.tif")
-# rh100 <- rast("GIS layers for CI/height_all_1km.tif")
-
 biome <- b_rast
 biome[!(biome%in%c(1,2,3,4,5,12,14))] <- NA
 temp_rast <- mask(agb, biome)
@@ -157,7 +143,6 @@ xy <- crds(temp_points)
 realm <- mask(r_rast, temp_rast)
 values2 <- values(realm)
 values2_short <- values2[!is.na(values2),]
-
 
 
 ### produce intermediate data for all gedi cells----
@@ -348,7 +333,6 @@ plot_grid(plot_grid(a,b,c,d, ncol=2, align="hv", axis="tblr"), legend,
           rel_widths = c(1, 0.1))
 
 
-
 ## fine scale stuff
 coarse_fun <- function(layer, points, group_lab){
   dr_sub <- mask(layer, points)
@@ -412,10 +396,6 @@ drought_long2 <- filter(drought_long, group!="historic") %>%
          time=word(group, 1),
          time = fct_relevel(time, "mid", "late"),
          rcp=as.factor(rcp))
-
-
-
-
 
 
 ### fine scale 

@@ -1,5 +1,7 @@
-### Code for bivariate cloropleth maps for drought metrics
-## tallest trees only
+## bivariate maps tall
+## Bivariate drought maps for the tallest forests only.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
 
 library(tidyverse)
 library(terra)
@@ -83,7 +85,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill="light gray", color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -134,7 +135,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill="light gray", color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -181,7 +181,6 @@ break_vals$bi_y <- break_vals$bi_y[-1]
 
 break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
-
 
 
 map <- ggplot()+
@@ -231,7 +230,6 @@ break_vals$bi_y <- break_vals$bi_y[-1]
 
 break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
-
 
 
 map <- ggplot()+

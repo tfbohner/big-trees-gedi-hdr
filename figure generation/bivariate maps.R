@@ -1,5 +1,7 @@
-### Code for bivariate cloropleth maps for drought metrics
-## full forest extent, historic, mid- and late- century RCP 2.6 and 8.5
+## bivariate maps
+## Bivariate drought maps, full forest extent: historical, mid- and late-century under SSP1-2.6 and SSP5-8.5.
+## Author: Teresa Bohner
+## Run from the project root; data are not included (see README).
 
 library(tidyverse)
 library(terra)
@@ -102,7 +104,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill=NA, color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -166,7 +167,6 @@ break_vals$bi_x[1] <- break_vals$bi_x[1]*-1
 break_vals$bi_y[1] <- break_vals$bi_y[1]*-1
 
 
-
 map <- ggplot()+
   geom_spatvector(data=countries, fill=NA, color="light gray") +
   # coord_sf(crs="+init=epsg:3857") +
@@ -178,14 +178,6 @@ map <- ggplot()+
   ggtitle("Projected drought changes (RCP 8.5 mid-century)")
 map2 <- map +
   geom_tile(data=negatives, aes(x=x, y=y), color="gold", size=0.1, fill=NA, show.legend = FALSE) 
-
-
-# legend <- bi_legend(pal = "GrPink",
-                    # dim = 3,
-                    # xlab = "Increasing Frequency",
-                    # ylab = "Increasing Severity ",
-                    # breaks=break_vals,
-                    # size = 7)
 
 
 finalPlot3 <- ggdraw() +
@@ -298,13 +290,6 @@ map <- ggplot()+
 map2 <- map +
   geom_tile(data=negatives, aes(x=x, y=y), color="gold", size=0.1, fill=NA, show.legend = FALSE) 
 
-# legend <- bi_legend(pal = "GrPink",
-#                     dim = 3,
-#                     xlab = "Increasing Frequency",
-#                     ylab = "Increasing Severity ",
-#                     breaks=break_vals,
-#                     size = 7)
-
 
 finalPlot2 <- ggdraw() +
   draw_plot(map, 0, 0, 1, 1) +
@@ -326,8 +311,5 @@ print(list(finalPlot_hist,
            finalPlot5,
            finalPlot5b))
 dev.off()
-
-
-
 
 

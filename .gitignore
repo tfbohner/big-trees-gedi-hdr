@@ -2,3 +2,13 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Data and outputs never go in this repository
+data/
+processed data/
+output/
+*.tif
+*.csv
+*.rds
+*.nc
+.DS_Store
